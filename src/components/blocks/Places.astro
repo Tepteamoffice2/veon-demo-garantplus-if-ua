@@ -1,0 +1,44 @@
+---
+import { company, phones } from "../../data/company";
+// Rows of the word paving on a wide screen; on a phone the words wrap by themselves.
+const rows = [
+  ["Рогатин", "Бурштин", "Долина", "Коломия"],
+  ["Калуш", "Надвірна", "Поляниця", "Тисмениця"],
+  ["Тлумач", "Буштино", "Рахів", "Рожнятів"],
+  ["Ужгород", "Бучач", "Чернівці"],
+];
+---
+<section id="places" class="block on-surface">
+  <h2>Де купити: від Рогатина до&nbsp;Ужгорода</h2>
+  <div class="cities" role="list" aria-label="Представництва">
+    {rows.map((r) => <div class="cities__row" role="none">{r.map((t) => <><span role="listitem">{t}</span> </>)}</div>)}
+  </div>
+  <p class="ask">Наявність і&nbsp;адресу підкаже головний офіс: <a href={phones.office.tel}>{phones.office.text}</a></p>
+  <ul class="spots">
+    <li><h3>Головний офіс</h3><p>{company.street}</p><p>{company.hours}</p></li>
+    <li><h3>Склад</h3><p>вул. Набережна, 53</p><a href={phones.naberezhna.tel}>{phones.naberezhna.text}</a></li>
+    <li><h3>Склад</h3><p>вул. Івасюка, 25</p><a href={phones.ivasiuka.tel}>{phones.ivasiuka.text}</a></li>
+    <li><h3>Виробництво</h3><p>с. Ценжів</p></li>
+  </ul>
+</section>
+
+<style>
+  .cities { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-16); margin-top: var(--space-40); font: 800 1.75rem/1.25 var(--font-display); font-variation-settings: "SHRP" 100; letter-spacing: -0.025em; }
+  .cities__row { display: contents; }
+  .ask { margin-top: var(--space-24); }
+  .ask a { display: inline-block; font-weight: 600; white-space: nowrap; }
+  .spots { display: grid; gap: var(--space-24); margin-top: var(--space-40); }
+  .spots li { padding-top: var(--space-12); border-top: 1px solid var(--color-line); }
+  .spots h3 { font-size: 1.375rem; margin-bottom: var(--space-4); }
+  .spots a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  @media (min-width: 900px) {
+    .cities { display: grid; gap: var(--space-16); margin-top: var(--space-64); font-size: clamp(2rem, 3.34vw, 3rem); line-height: 1.15; }
+    .cities__row { display: flex; gap: 28px; }
+    .cities__row:nth-child(2) { margin-left: 14%; }
+    .cities__row:nth-child(3) { margin-left: 5%; }
+    .cities__row:nth-child(4) { margin-left: 24%; }
+    .ask { margin-top: var(--space-40); }
+    .spots { grid-template-columns: 3fr 2fr 2fr 2fr; gap: var(--seam); margin-top: var(--space-96); }
+    .spots li { padding-right: var(--space-16); }
+  }
+</style>

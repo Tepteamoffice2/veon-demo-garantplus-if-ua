@@ -1,0 +1,85 @@
+---
+import logo from "../assets/img/logo.svg?url";
+import { company, nav, phones } from "../data/company";
+---
+<header class="hdr">
+  <a class="hdr__logo" href="#hero"><img src={logo} width="137" height="34" alt="Гарант Плюс, на початок сторінки" /></a>
+  <nav class="hdr__nav" aria-label="Головне меню" data-rec="UX-R008">
+    <ul>{nav.map((n) => <li><a href={n.href}>{n.text}</a></li>)}</ul>
+  </nav>
+  <div class="hdr__side" data-rec="UX-R002">
+    <a class="hdr__phone" href={phones.office.tel}>{phones.office.text}</a>
+    <a class="stone stone--go hdr__go" href="#calculator">Порахувати</a>
+  </div>
+  <div class="hdr__touch">
+    <a class="hdr__icon" href={phones.office.tel} aria-label={`Подзвонити ${phones.office.text}`}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h5l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v5h-2A16 16 0 0 1 4 5z" /></svg>
+    </a>
+    <button class="hdr__menu" type="button" data-menu-open aria-haspopup="dialog">Меню</button>
+  </div>
+</header>
+
+<dialog class="menu on-dark" id="menu" aria-label="Меню">
+  <div class="menu__top"><button type="button" data-menu-close>Закрити</button></div>
+  <ul class="menu__list">{nav.map((n) => <li><a href={n.href}>{n.text}</a></li>)}</ul>
+  <div class="menu__foot">
+    <a href={phones.office.tel}>{phones.office.text}</a>
+    <a href={phones.office2.tel}>{phones.office2.text}</a>
+    <p class="note">{company.hours}</p>
+  </div>
+</dialog>
+
+<div class="bar" data-rec="UX-R002">
+  <a class="stone" href={phones.office.tel}>Подзвонити</a>
+  <a class="stone stone--go" href="#calculator">Порахувати</a>
+</div>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding: 0 var(--inset); background: var(--color-bg); }
+  .hdr__logo { display: flex; align-items: center; min-height: 44px; flex: none; }
+  .hdr__logo img { width: 121px; }
+  .hdr__nav, .hdr__side { display: none; }
+  .hdr__touch { display: flex; align-items: center; gap: var(--space-8); }
+  .hdr__icon { display: grid; place-items: center; width: 44px; height: 44px; }
+  .hdr__menu { min-height: 44px; padding: 0 var(--space-16); border: 0; background: var(--color-surface); font-weight: 600; cursor: pointer; }
+  .hdr__menu:active, .hdr__icon:active { transform: translateY(2px); }
+  :global(html:not(.js)) .hdr__menu { display: none; }
+
+  .menu { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0 var(--gutter) var(--space-24); border: 0; overflow-y: auto; }
+  .menu[open] { display: flex; flex-direction: column; }
+  .menu__top { display: flex; justify-content: flex-end; align-items: center; min-height: 60px; }
+  .menu__top button { min-height: 44px; padding: 0 var(--space-16); border: 0; background: var(--color-dark-2); font-weight: 600; cursor: pointer; }
+  .menu__list { margin: auto 0; }
+  .menu__list a { display: flex; align-items: center; min-height: 56px; font: 800 2rem/1.1 var(--font-display); font-variation-settings: "SHRP" 100; letter-spacing: -0.025em; text-decoration: none; }
+  .menu__list a:hover { text-decoration: underline; }
+  .menu__foot a { display: flex; align-items: center; min-height: 44px; width: fit-content; font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+  .menu__foot .note { margin-top: var(--space-8); }
+
+  .bar { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; gap: var(--seam); padding: var(--seam); padding-bottom: max(var(--seam), env(safe-area-inset-bottom)); background: var(--color-bg); transition: transform var(--dur-lay) var(--ease-out), visibility 0s; }
+
+  @media (min-width: 900px) {
+    .bar, .hdr__touch { display: none; }
+    .hdr { gap: var(--space-24); }
+    .hdr__logo img { width: 137px; }
+    .hdr__nav { display: block; margin-right: auto; margin-left: clamp(0rem, 2.4vw, 2.5rem); }
+    .hdr__nav ul { display: flex; gap: clamp(.75rem, 1.9vw, 1.75rem); }
+    .hdr__nav a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: none; }
+    .hdr__nav a:hover { text-decoration: underline; }
+    .hdr__side { position: relative; display: flex; align-items: center; }
+    .hdr__phone { display: flex; align-items: center; min-height: 44px; white-space: nowrap; font-weight: 600; text-decoration: none; transition: transform var(--dur-lay) var(--ease-out); }
+    .hdr__phone:hover { text-decoration: underline; }
+    .hdr__go { position: absolute; right: 0; min-height: 48px; width: 136px; padding: 0; transition: opacity var(--dur-lay) var(--ease-out), visibility 0s, background-color var(--dur-press) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+    :global(html:is(.show-go, :not(.js))) .hdr__phone { transform: translateX(-152px); }
+  }
+  /* Between 900 and 1240 px the stone takes the place of the phone, the menu keeps its width. */
+  @media (min-width: 900px) and (max-width: 1239px) {
+    .hdr__nav, .hdr__phone { font-size: var(--text-note); }
+    :global(html:is(.show-go, :not(.js))) .hdr__phone { visibility: hidden; }
+  }
+</style>
+
+<style is:global>
+  /* At rest both are visible; the script (.js) hides them while a block with its own orange stone is on screen. */
+  .js:not(.show-go) .bar { visibility: hidden; transform: translateY(100%); transition: transform var(--dur-lay) var(--ease-out), visibility 0s var(--dur-lay); }
+  .js:not(.show-go) .hdr__side .hdr__go { visibility: hidden; opacity: 0; transition: opacity var(--dur-lay) var(--ease-out), visibility 0s var(--dur-lay); }
+</style>

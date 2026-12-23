@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/blocks/Hero.astro";
+import Calculator from "../components/blocks/Calculator.astro";
+import Paving from "../components/blocks/Paving.astro";
+import Services from "../components/blocks/Services.astro";
+import Objects from "../components/blocks/Objects.astro";
+import Production from "../components/blocks/Production.astro";
+import Places from "../components/blocks/Places.astro";
+import Contacts from "../components/blocks/Contacts.astro";
+import { company, phones, socials } from "../data/company";
+
+const title = "Бруківка від виробника в Івано-Франківську | Гарант Плюс";
+const description = "Бруківка від 550 грн/м² з ПДВ. Порахуйте вартість і піддони для свого двору. Укладання, проєкт, доставка. Івано-Франківськ, вул. Целевича, 4.";
+const plain = (tel: string) => tel.replace("tel:", "");
+const contact = {
+  telephone: [plain(phones.office.tel), plain(phones.office2.tel)],
+  email: company.email,
+  address: { "@type": "PostalAddress", streetAddress: company.street, addressLocality: "Івано-Франківськ", postalCode: "76008", addressCountry: "UA" },
+  sameAs: socials.map((x) => x.url),
+};
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "#organization", name: company.name, legalName: company.legalName, ...contact },
+    {
+      "@type": "LocalBusiness", "@id": "#office", name: company.name, description, parentOrganization: { "@id": "#organization" }, ...contact,
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "13:00" },
+      ],
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R004" is:inline set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Calculator />
+  <Paving />
+  <Services />
+  <Objects />
+  <Production />
+  <Places />
+  <Contacts />
+  <Footer slot="footer" />
+  <script src="../scripts/ui.ts"></script>
+</Base>

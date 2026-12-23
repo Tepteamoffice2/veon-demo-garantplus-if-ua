@@ -1,0 +1,43 @@
+---
+import { phones } from "../../data/company";
+const rows = [
+  { name: "Укладання", price: "180–250 грн/м²", text: "Новатор, Австрійська, Римський камінь. Преміум — 220–280." },
+  { name: "Проєкт двору", price: "від 6 000 грн", text: "Ділянка до 200 м². До 300 м² — 8 000, більша — 10 000." },
+  { name: "Доставка маніпулятором", price: "4 000–5 500 грн", text: "Виїзд у межах Івано-Франківська. За містом 70 грн/км." },
+].map((r) => ({ ...r, price: r.price.replace(/ (?=\d|грн)/g, "\u00a0"), text: r.text.replace(/(\d|За|У|До|до) (?=\S)/g, "$1\u00a0") }));
+---
+<section id="services" class="block" data-rec="UX-R014">
+  <h2>Привеземо, спроєктуємо, вкладемо</h2>
+  <ul class="rows">
+    {rows.map((r) => (
+      <li><h3>{r.name}</h3><p class="price">{r.price}</p><p>{r.text}</p></li>
+    ))}
+  </ul>
+  <div class="foot">
+    <p>Ціни орієнтовні, точну назвемо після огляду ділянки. Про доставку: <a href={phones.office.tel}>{phones.office.text}</a></p>
+    <a class="stone" href={phones.services.tel}><span>{phones.services.text}</span> <small>укладання і&nbsp;проєкт</small></a>
+  </div>
+</section>
+
+<style>
+  .rows { margin-top: var(--space-40); }
+  .rows li { padding: var(--space-24) 0; border-top: 1px solid var(--color-line); }
+  .rows li:last-child { border-bottom: 1px solid var(--color-line); }
+  .price { margin: var(--space-4) 0 var(--space-8); font-size: 2.5rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
+  .foot { display: grid; gap: var(--space-24); margin-top: var(--space-24); }
+  .foot a:not(.stone) { font-weight: 600; white-space: nowrap; }
+  .foot .stone { min-height: 72px; font-size: 1.1875rem; }
+  @media (max-width: 359px) { .price { font-size: 2.125rem; } }
+
+  /* The «service / price» seam moves in every row, as joints do in a bonded wall. */
+  @media (min-width: 900px) {
+    .rows { margin-top: var(--space-64); }
+    .rows li { display: grid; align-items: center; gap: var(--space-24); min-height: 136px; }
+    .rows li:nth-child(1) { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 2fr); }
+    .rows li:nth-child(2) { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr); }
+    .rows li:nth-child(3) { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 2fr); }
+    .rows h3 { font-size: clamp(1.25rem, 2.22vw, 2rem); }
+    .price { margin: 0; font-size: clamp(2.25rem, 4.17vw, 3.75rem); }
+    .foot { grid-template-columns: minmax(0, 1fr) 300px; align-items: center; margin-top: var(--space-40); }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { company, phones, routeUrl, socials } from "../../data/company";
+---
+<section id="contacts" class="block on-dark steps-top steps-top--left" data-rec="UX-R013,M-R001,S-R001">
+  <h2>Подзвоніть, порахуємо разом</h2>
+  <div class="grid">
+    <div>
+      <p class="calc-line" id="contact-calc" hidden></p>
+      <ul class="phones">
+        <li><a href={phones.office.tel}>{phones.office.text}</a></li>
+        <li><a href={phones.office2.tel}>{phones.office2.text}</a></li>
+      </ul>
+      <a class="stone stone--go" href={phones.office.tel}>Подзвонити</a>
+    </div>
+    <div class="side">
+      <p>{company.hours}</p>
+      <p><a href={`mailto:${company.email}`}>{company.email}</a></p>
+      <p>{company.street}<br /><a href={routeUrl} rel="noopener">Прокласти маршрут</a></p>
+      <ul class="soc">{socials.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .block { padding-top: var(--space-40); }
+  .grid { display: grid; gap: var(--space-40); margin-top: var(--space-40); }
+  .calc-line { margin-bottom: var(--space-24); font-size: var(--text-lead); font-weight: 600; }
+  .phones a { display: flex; align-items: center; min-height: 60px; font-size: min(2.125rem, 9.2vw); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; text-decoration: none; }
+  .phones a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .stone { width: 100%; margin-top: var(--space-24); }
+  .side a { display: inline-flex; align-items: center; min-height: 44px; }
+  .side { display: grid; gap: var(--space-12); align-content: start; }
+  .soc { display: flex; flex-wrap: wrap; column-gap: var(--space-24); }
+  @media (min-width: 900px) {
+    .block { padding-top: var(--space-64); }
+    .grid { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr); column-gap: var(--space-24); margin-top: var(--space-64); }
+    .phones a { width: fit-content; min-height: 0; padding: var(--space-8) 0; font-size: clamp(3rem, 5.83vw, 5.25rem); line-height: 1; }
+    .stone { width: 255px; min-height: 72px; margin-top: var(--space-40); font-size: 1.1875rem; }
+  }
+</style>

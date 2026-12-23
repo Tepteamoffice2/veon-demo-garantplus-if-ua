@@ -1,0 +1,176 @@
+---
+import { MODELS, START } from "../../data/prices";
+import { company, phones } from "../../data/company";
+import FutureLink from "../FutureLink.astro";
+import * as calc from "../../lib/calc";
+import { colorOptions, modelOptions, thicknessOptions } from "../../lib/calc-view";
+import { layingRows, palletStacks, scaleOf, stepEnds } from "../../lib/laying";
+
+// First state is rendered at build time: the page shows a real sum before the script runs.
+const c = calc.resolveChoice(START.model, START.cm, START.color);
+const e = calc.estimate(c, START.area);
+const W = 1440, H = 232;
+const drawing = layingRows({ lengths: c.model.lengths, row: c.model.row, width: W, height: H, ends: stepEnds(W, 794), tones: 1 });
+const ruler = Math.round(scaleOf({ height: H, row: c.model.row }) * 100);
+---
+<section id="calculator" class="calc" data-rec="UX-R003">
+  <h2>Скільки коштуватиме ваш двір</h2>
+
+  <div class="calc__plan" id="calc-plan">
+    <svg class="laying tone-gray" width={W} height={H} role="img" aria-label={calc.drawingLabel(c)} set:html={drawing} />
+  </div>
+
+  <div class="calc__grid">
+    <div class="calc__left">
+      <div class="calc__scale">
+        <p class="ruler" id="calc-ruler" style={`width:${ruler}px`}>1&nbsp;метр</p>
+        <p class="note">Фрагмент розкладки. Формати каменів — із прайсу, колір на екрані приблизний.</p>
+      </div>
+      <div class="calc__pick">
+      <form class="calc__form" id="calc-form" novalidate>
+        <fieldset><legend>Модель</legend><div class="opts" set:html={modelOptions(c)} /></fieldset>
+        <fieldset><legend>Товщина</legend><div class="opts" id="calc-cm" set:html={thicknessOptions(c)} /></fieldset>
+        <fieldset><legend>Колір</legend><div class="opts opts--color" id="calc-color" set:html={colorOptions(c)} /></fieldset>
+        <div class="area">
+          <label for="calc-area">Площа, м²</label>
+          <div class="area__row">
+            <button type="button" data-step="-1" aria-label="Менше на 1 м²"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14" stroke="currentColor" stroke-width="2.5" /></svg></button>
+            <input id="calc-area" name="area" type="text" inputmode="decimal" autocomplete="off" value={START.area} maxlength="9" aria-describedby="calc-hint calc-error" />
+            <button type="button" data-step="1" aria-label="Більше на 1 м²"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14M9 2v14" stroke="currentColor" stroke-width="2.5" /></svg></button>
+            <span class="note" id="calc-hint">{calc.sideHint(START.area)}</span>
+          </div>
+          <p class="area__error" id="calc-error"></p>
+        </div>
+      </form>
+      {/* Phone only: the sum stays in sight while the stones are being chosen. Screen readers get it from #calc-live. */}
+      <a class="calc__peek" id="calc-peek" href="#calc-sum" aria-hidden="true" tabindex="-1"><span id="calc-peek-sum">{calc.uah(e.cost)}</span> <span id="calc-peek-pallets">{e.pallets} {calc.palletWord(e.pallets)}</span></a>
+      </div>
+      <noscript>
+        <table class="calc__table">
+          <caption>Ціна за м² з ПДВ, від 6 жовтня 2026 року</caption>
+          <thead><tr><th scope="col">Модель і товщина</th><th scope="col">Ціна</th></tr></thead>
+          <tbody>{MODELS.flatMap((m) => m.variants.map((v) => <tr><th scope="row">{m.name}, {calc.num(v.cm)}&nbsp;см{v.walkOnly && ", лише для пішохідних зон"}</th><td>від&nbsp;{calc.uah(v.prices.gray!)}</td></tr>))}</tbody>
+        </table>
+      </noscript>
+    </div>
+
+    <div class="calc__sum on-dark" id="calc-sum">
+      <p class="calc__label" id="calc-label">Орієнтовно за бруківку</p>
+      <p class="calc__total" id="calc-total">{calc.uah(e.cost)}</p>
+      <div id="calc-details">
+        <p class="calc__pallets" id="calc-pallets">{calc.palletLine(c, e)}</p>
+        <div class="stacks" id="calc-stacks" set:html={palletStacks(e.pallets, e.layers, e.lastLayers)} />
+        <p id="calc-deposit">Застава за піддони {calc.uah(e.deposit)}, окремо від вартості</p>
+      </div>
+      <div class="calc__acts" data-rec="UX-R004">
+        <a class="stone stone--go" href={phones.office.tel}>Подзвонити</a>
+        <a class="stone stone--dark" id="calc-mail" data-email={company.email} href={calc.mailtoHref(company.email, c, e)}>Надіслати листом</a>
+        <button class="stone stone--dark" id="calc-copy" type="button">Скопіювати розрахунок</button>
+      </div>
+      <p class="calc__mail"><span>{phones.office.text}</span> <span>{company.email}</span></p>
+      <p class="note">Ціни з&nbsp;ПДВ, від 6&nbsp;жовтня 2026&nbsp;року. Без доставки, укладання і&nbsp;запасу на підрізку. Точну суму підтвердить менеджер.</p>
+      <FutureLink>Повний прайс</FutureLink>
+      <p class="visually-hidden" id="calc-live" aria-live="polite"></p>
+    </div>
+  </div>
+  <script src="../../scripts/calculator.ts"></script>
+</section>
+
+<style is:global>
+  .calc { padding: var(--space-96) 0 var(--block); }
+  .calc h2 { padding-inline: var(--inset); text-wrap: balance; }
+  .calc__plan { height: 200px; margin-top: var(--space-24); overflow: hidden; }
+  .calc__plan svg { max-width: none; }
+  .calc__grid { padding-inline: var(--inset); }
+  .calc__scale { display: grid; gap: var(--space-12); padding-top: var(--space-12); }
+  .ruler { max-width: 100%; padding-top: var(--space-4); border: solid var(--color-text); border-width: 2px 2px 0; font-size: var(--text-note); font-weight: 600; text-align: center; }
+
+  .tone-gray { --t0: var(--stone-gray); }
+  .tone-red { --t0: var(--stone-red); }
+  .tone-mustard { --t0: var(--stone-mustard); }
+  .tone-dark { --t0: var(--stone-black); --t1: var(--stone-brown); }
+  .tone-green { --t0: var(--stone-green); }
+  .tone-mix { --t0: var(--stone-mix-1); --t1: var(--stone-mix-2); --t2: var(--stone-mix-3); }
+
+  .calc__form { display: grid; gap: var(--space-24); margin-top: var(--space-40); }
+  html:not(.js) .calc__form, html:not(.js) .calc__peek, html:not(.js) #calc-copy { display: none; }
+  .calc fieldset { border: 0; min-width: 0; }
+  .calc legend, .area label { display: block; margin-bottom: var(--space-8); font-weight: 600; }
+  .opts { display: flex; flex-wrap: wrap; gap: var(--seam); }
+  .opt { position: relative; display: flex; cursor: pointer; }
+  .opt input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: pointer; }
+  .opt__face { display: flex; align-items: center; gap: var(--space-8); width: 100%; min-height: 48px; padding: var(--space-8) var(--space-16); background: var(--color-surface); line-height: 1.25; transition: background-color var(--dur-press) var(--ease-out); }
+  .opt:hover .opt__face { background: var(--color-surface-lit); }
+  .opt input:checked + .opt__face { background: var(--color-dark); color: var(--color-on-dark); }
+  .opt:has(:focus-visible) { z-index: 1; }
+  .opt__warn { font-size: var(--text-note); color: var(--color-warning); }
+  .opt input:checked + .opt__face .opt__warn { color: var(--color-on-dark-muted); }
+  .swatch { flex: none; width: 26px; height: 16px; outline: 1px solid var(--color-line); }
+  .swatch--gray { background: var(--stone-gray); }
+  .swatch--red { background: var(--stone-red); }
+  .swatch--mustard { background: var(--stone-mustard); }
+  .swatch--dark { background: linear-gradient(90deg, var(--stone-black) 50%, var(--stone-brown) 50%); }
+  .swatch--green { background: var(--stone-green); }
+  .swatch--mix { background: linear-gradient(90deg, var(--stone-mix-1) 34%, var(--stone-mix-2) 34% 67%, var(--stone-mix-3) 67%); }
+
+  .area__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--seam); }
+  .area__row button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: var(--color-surface); cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+  .area__row button:hover { background: var(--color-surface-lit); }
+  .area__row button:active { transform: translateY(2px); }
+  .area__row input { width: 6.5rem; height: 48px; padding: 0 var(--space-12); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); font-size: 1.25rem; font-weight: 600; text-align: center; }
+  .area__row input[aria-invalid="true"] { border-color: var(--color-warning); box-shadow: inset 0 0 0 1px var(--color-warning); }
+  .area__row .note { margin-left: var(--space-4); }
+  .area__error { color: var(--color-warning); font-weight: 600; }
+  .area__error:not(:empty) { margin-top: var(--space-8); }
+
+  .calc__table { width: 100%; margin-top: var(--space-24); border-collapse: collapse; font-size: var(--text-note); }
+  .calc__table caption { text-align: left; font-weight: 600; }
+  .calc__table th, .calc__table td { padding: var(--space-8) var(--space-4) var(--space-8) 0; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
+  .calc__table tbody th { font-weight: 400; }
+  html:not(.js) #calc-mail { grid-column: 1 / -1; }
+
+  .calc__peek { display: none; }
+  @media (max-width: 899px) {
+    /* Sticky, not fixed: it rests in its own place under the form, so the last field is never covered. */
+    .calc__peek { position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); min-height: 56px; margin: var(--space-24) calc(-1 * var(--gutter)) 0; padding: var(--space-8) var(--gutter); padding-bottom: max(var(--space-8), env(safe-area-inset-bottom)); background: var(--color-dark); color: var(--color-on-dark); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .calc__peek span:first-child { font-size: 1.375rem; }
+    .calc__peek.is-off { visibility: hidden; }
+    .calc__form input, .calc__form button { scroll-margin: calc(var(--header-h) + var(--space-24)) 0 80px; }
+    .js .calc__sum { margin-top: 0; }
+  }
+  .calc__sum { margin: var(--space-40) calc(-1 * var(--gutter)) 0; padding: var(--space-24) var(--gutter) var(--space-40); }
+  .calc__label { color: var(--color-on-dark-muted); }
+  .calc__total { font-size: var(--text-sum); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; }
+  .calc__total.is-long { font-size: calc(var(--text-sum) * .74); }
+  .calc__total.is-message { font-size: 1.5rem; line-height: 1.3; letter-spacing: 0; white-space: normal; }
+  .calc__pallets { margin-top: var(--space-12); font-size: 1.375rem; font-weight: 600; }
+  .stacks { margin: var(--space-12) 0; }
+  .stacks .on { fill: var(--color-on-dark-muted); }
+  .stacks .off { fill: var(--color-dark-lit); }
+  .stacks .base { fill: var(--color-line); }
+  .calc__acts { display: grid; grid-template-columns: auto auto; gap: var(--seam); margin-top: var(--space-24); }
+  .calc__acts .stone { padding-inline: var(--space-4); font-size: 0.9375rem; }
+  .calc__acts .stone--go { grid-column: 1 / -1; font-size: 1.1875rem; }
+  .calc__mail { margin-top: var(--space-16); overflow-wrap: anywhere; }
+  .calc__mail span { display: block; }
+  .calc__sum .note { margin-top: var(--space-12); }
+
+  @media (max-width: 359px) { .calc__acts { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 600px) {
+    .calc__scale { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-24); }
+  }
+  @media (min-width: 900px) {
+    .calc__plan { height: 232px; margin-top: var(--space-40); }
+    .calc__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: var(--seam); align-items: start; }
+    .calc__left { padding-right: var(--space-40); }
+    .calc__form { gap: var(--space-24); }
+    .calc__sum { position: sticky; top: calc(var(--header-h) + var(--seam)); margin: -116px 0 0; padding: var(--space-40); }
+    .calc__total { font-size: min(var(--text-sum), calc(6.4vw - 8px)); }
+    .calc__total.is-long { font-size: calc(min(var(--text-sum), 6.4vw - 8px) * .72); }
+    .calc__mail { display: flex; flex-wrap: wrap; column-gap: var(--space-24); }
+  }
+
+  /* Rows lay down when the model, thickness or colour changes. The sum changes at once. */
+  .is-laying .lay-row { animation: lay-row 160ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 38ms); }
+  @keyframes lay-row { from { opacity: 0; transform: translateX(-14px); } }
+</style>

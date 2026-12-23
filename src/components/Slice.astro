@@ -1,0 +1,25 @@
+---
+// Section through the laid stones with a dimension line: the height is the real thickness,
+// one scale for all four tasks (5 px = 1 cm).
+interface Props { cm: number; label: string; }
+const { cm, label } = Astro.props;
+---
+<div class="slice">
+  <div class="slice__row">
+    <p class="slice__cm">{String(cm).replace(".", ",")}&nbsp;см</p>
+    <span class="slice__dim" aria-hidden="true"></span>
+    <div class="slice__cut tone-gray" style={`height:${cm * 5}px`} aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <p class="note">{label}</p>
+</div>
+<style>
+  .slice__row { display: flex; align-items: stretch; gap: var(--space-8); }
+  .slice__cm { align-self: center; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  .slice__dim { flex: none; width: 9px; border: solid var(--color-text); border-width: 2px 0; background: linear-gradient(var(--color-text), var(--color-text)) center / 2px 100% no-repeat; }
+  /* The ground line lies under the stones and does not add to their height. */
+  .slice__cut { flex: 1; display: grid; grid-template-columns: 4fr 3fr 2fr; gap: var(--space-4); min-width: 0; box-shadow: 0 1px 0 var(--color-text); }
+  .slice i { background: var(--t0); }
+  .slice i:nth-child(2) { filter: brightness(.96); }
+  .slice i:nth-child(3) { filter: brightness(1.04); }
+  .slice .note { margin-top: var(--space-8); }
+</style>

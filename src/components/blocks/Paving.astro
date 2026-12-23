@@ -1,0 +1,132 @@
+---
+import { Image } from "astro:assets";
+import walk from "../../assets/img/klumba-novator.jpg";
+import car from "../../assets/img/dvir-novator.jpg";
+import truck from "../../assets/img/romano-viz.jpg";
+import lawn from "../../assets/img/eko-parkomistsia.jpg";
+import FutureLink from "../FutureLink.astro";
+import Slice from "../Slice.astro";
+const other = ["Палісад і поребрик", "Квітники", "Елементи огорожі", "Блоки", "Увесь каталог"];
+---
+<section id="paving" class="block on-surface" data-rec="UX-R009">
+  <h2>Що буде їздити вашою бруківкою</h2>
+
+  <div class="tasks">
+    <article class="task task--walk">
+      <div class="task__pic">
+        <Image src={walk} format="webp" widths={[240, 480, 800, 1200]} quality={60} sizes="(min-width: 900px) 42vw, 120px" alt="Приватне подвір’я: клумба з палісаду, біла смуга Римського каменя і сіра бруківка Новатор навколо" />
+      </div>
+      <div class="task__body">
+        <h3>Лише пішки</h3>
+        <p>Від 590&nbsp;грн/м². Римський камінь і&nbsp;Львівська 4,5&nbsp;см, Антара, Верона, Натуліт, Гранде.</p>
+        <a class="task__go" href="#calculator" data-model="rymskyi" data-cm="4.5">Порахувати Римський камінь</a>
+      </div>
+      <div class="task__slice"><Slice cm={4.5} label="Римський камінь" /></div>
+      <p class="note task__cap">Клумба у&nbsp;дворі. Смуга — білий Римський камінь, навколо сірий Новатор</p>
+    </article>
+
+    <article class="task task--car">
+      <div class="task__pic"><Image src={car} format="webp" widths={[480, 800, 1200, 1760]} quality={60} sizes="(min-width: 900px) 53vw, 100vw" alt="Приватне подвір’я: сіра бруківка Новатор і світлі дуги з Римського каменя" /></div>
+      <div class="task__body">
+        <h3>Легкове авто до&nbsp;3,5&nbsp;т</h3>
+        <p>Від 690&nbsp;грн/м². Новатор і&nbsp;Австрійська, 6&nbsp;см.</p>
+        <a class="task__go" href="#calculator" data-model="novator" data-cm="6">Порахувати Новатор</a>
+      </div>
+      <div class="task__slice"><Slice cm={6} label="Новатор" /></div>
+      <p class="note task__cap">Приватне подвір’я. Новатор і&nbsp;Римський камінь</p>
+    </article>
+
+    <article class="task task--truck">
+      <div class="task__pic"><Image src={truck} format="webp" widths={[240, 480, 769]} sizes="(min-width: 900px) 48vw, 120px" alt="Бруківка Романо у коричнево-сірих відтінках, візуалізація" /></div>
+      <div class="task__body">
+        <h3>Вантажівка</h3>
+        <p>Від 800&nbsp;грн/м². Романо, 8&nbsp;см.</p>
+        <a class="task__go" href="#calculator" data-model="romano" data-cm="8">Порахувати Романо</a>
+      </div>
+      <div class="task__slice"><Slice cm={8} label="Романо" /></div>
+      <p class="note task__cap">Романо, візуалізація</p>
+    </article>
+
+    <article class="task task--lawn">
+      <div class="task__body">
+        <h3>Газон і&nbsp;проїзд</h3>
+        <p>Від 800&nbsp;грн/м². Еко та Еко міні: крізь решітку росте трава.</p>
+      </div>
+      <div class="task__slice"><Slice cm={10} label="Еко" /></div>
+      <div class="task__pic"><Image src={lawn} format="webp" widths={[480, 840]} sizes="(min-width: 900px) 640px, 100vw" alt="Автомобілі на паркомісцях із решітки Еко, крізь яку росте трава" /></div>
+      <p class="note task__cap">ЖК Містечко Соборне. Паркомісця — Еко</p>
+    </article>
+  </div>
+
+  <div class="other">
+    <h3>Інше з&nbsp;бетону</h3>
+    <ul>{other.map((t) => <li><FutureLink>{t}</FutureLink></li>)}</ul>
+  </div>
+</section>
+
+<style>
+  h2 { max-width: 16ch; }
+  .tasks { display: grid; gap: var(--space-64); margin-top: var(--space-40); }
+  .task { display: grid; gap: var(--space-12); align-content: start; }
+  .task__pic { overflow: hidden; }
+  .task__pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .task__body p { margin-top: var(--space-8); max-width: 34ch; }
+  .task__go { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-4); font-weight: 600; }
+  .task__slice { max-width: 20rem; }
+
+  .task--walk .task__pic :global(img) { object-position: 25% 60%; }
+
+  @media (max-width: 899px) {
+    .task__go { white-space: normal; }
+    .task--car .task__pic, .task--lawn .task__pic { margin-inline: calc(-1 * var(--gutter)); }
+    .task--car .task__pic { aspect-ratio: 3 / 2; }
+    .task--lawn .task__pic { aspect-ratio: 5 / 2; }
+    .task--car .task__cap { order: -1; }
+    .task--car .task__pic { order: -2; }
+    .task--walk, .task--truck { grid-template-columns: 120px minmax(0, 1fr); column-gap: var(--space-16); }
+    .task--walk .task__pic, .task--truck .task__pic { width: 120px; height: 160px; }
+    .task--walk .task__cap, .task--truck .task__cap { grid-column: 1; }
+    .task--walk .task__slice, .task--truck .task__slice { grid-column: 2; grid-row: 2 / span 2; }
+    .task--walk .task__slice { grid-column: 1 / -1; grid-row: 2; }
+    .task--walk .task__cap { grid-column: 1 / -1; grid-row: 3; }
+  }
+
+  @media (max-width: 389px) {
+    .task--walk, .task--truck { column-gap: var(--space-12); }
+    .task__go { font-size: 0.9375rem; }
+  }
+  @media (max-width: 374px) {
+    .task--walk, .task--truck { grid-template-columns: minmax(0, 1fr); }
+    .task--walk .task__slice, .task--truck .task__slice { grid-column: 1; grid-row: auto; }
+    .task--walk .task__pic, .task--truck .task__pic { order: -2; }
+    .task--walk .task__cap, .task--truck .task__cap { order: -1; }
+    .task--walk .task__pic, .task--walk .task__cap, .task--walk .task__body, .task--walk .task__slice { grid-column: 1; grid-row: auto; }
+  }
+
+  @media (min-width: 900px) {
+    .tasks { grid-template-columns: repeat(18, minmax(0, 1fr)); column-gap: var(--seam); row-gap: var(--space-96); margin-top: var(--space-64); }
+    .task { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--space-24); row-gap: 0; }
+    .task__pic { grid-column: 1 / -1; }
+    .task__cap { grid-column: 1 / -1; grid-row: 2; margin-top: var(--space-8); }
+    .task__body, .task__slice { grid-row: 3; margin-top: var(--space-24); }
+    .task__slice { width: 100%; padding-right: var(--space-24); }
+    .task--walk { grid-column: span 8; }
+    .task--car { grid-column: span 10; }
+    .task--walk .task__pic, .task--car .task__pic { height: clamp(320px, 33.4vw, 480px); }
+    .task--truck { grid-column: span 9; }
+    .task--truck .task__pic { height: clamp(290px, 29.2vw, 420px); }
+    /* The lawn stands the other way round: words above, the photo below, so the seam of the second row shifts. */
+    .task--lawn { grid-column: span 9; padding-left: var(--space-40); }
+    .task--lawn .task__body, .task--lawn .task__slice { grid-row: 1; margin-top: 0; }
+    .task--lawn .task__pic { grid-row: 2; width: 100%; max-width: 640px; aspect-ratio: 5 / 2; margin-top: var(--space-40); }
+    .task--lawn .task__cap { grid-row: 3; }
+  }
+
+  .other { margin-top: var(--space-64); padding-top: var(--space-24); border-top: 1px solid var(--color-line); }
+  .other ul { display: flex; flex-wrap: wrap; column-gap: var(--space-40); margin-top: var(--space-8); font-size: 1.1875rem; }
+  @media (min-width: 900px) {
+    .other { display: flex; align-items: center; gap: var(--space-40); margin-top: var(--space-96); }
+    .other h3 { flex: none; }
+    .other ul { margin: 0; }
+  }
+</style>

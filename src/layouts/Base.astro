@@ -1,0 +1,42 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import geologica from "@fontsource-variable/geologica/files/geologica-cyrillic-shrp-normal.woff2?url";
+import golos from "@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2?url";
+import favicon from "../assets/img/favicon.png?url";
+
+interface Props { lang: string; title: string; description: string; }
+const { lang, title, description } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-rec="SEO-R001">{title}</title>
+    <meta name="description" content={description} data-rec="SEO-R002" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#D9DCDB" />
+    <link rel="icon" type="image/png" href={favicon} />
+    <link rel="preload" as="font" type="font/woff2" href={geologica} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={golos} crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-rec="SP-R007">До змісту</a>
+    <slot name="header" />
+    <main id="main" data-rec="SP-R005,SEO-R003"><slot /></main>
+    <slot name="footer" />
+  </body>
+</html>
+
+<style is:global>
+  /* No sideways scroll: clip keeps the sticky header working, hidden would break it. */
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

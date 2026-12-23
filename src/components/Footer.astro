@@ -1,0 +1,18 @@
+---
+import logo from "../assets/img/logo.svg?url";
+import { company } from "../data/company";
+import FutureLink from "./FutureLink.astro";
+---
+<footer>
+  <a href="#hero"><img src={logo} width="121" height="30" alt="Гарант Плюс, на початок сторінки" /></a>
+  <p>{company.name}, {company.legalName}</p>
+  <FutureLink>Умови продажу</FutureLink>
+  <FutureLink>Політика конфіденційності</FutureLink>
+</footer>
+<style>
+  footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-40); padding: var(--space-24) var(--inset); font-size: var(--text-note); }
+  footer a { display: flex; align-items: center; min-height: 44px; }
+  @media (min-width: 900px) { footer p { margin-right: auto; } }
+  /* The phone panel covers the bottom of the page only while it is on screen. */
+  @media (max-width: 899px) { footer { padding-bottom: var(--space-96); } }
+</style>

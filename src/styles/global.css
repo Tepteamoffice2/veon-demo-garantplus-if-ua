@@ -1,0 +1,72 @@
+/* Reset, accessibility and the parts every block repeats. Values only from tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-color: var(--color-line) var(--color-bg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+::selection { background: var(--color-text); color: var(--color-surface); }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font: 400 var(--text-body)/1.5 var(--font-body); font-variant-numeric: tabular-nums; text-rendering: optimizeLegibility; }
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, figure, fieldset, legend { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; font-variation-settings: "SHRP" 100; letter-spacing: -0.025em; overflow-wrap: break-word; min-width: 0; }
+h2 { font-size: var(--text-h2); line-height: 1.04; }
+h3 { font-size: var(--text-h3); line-height: 1.1; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip-link { position: absolute; left: var(--space-16); top: 0; transform: translateY(-120%); z-index: 100; padding: var(--space-12) var(--space-16); background: var(--color-text); color: var(--color-surface); }
+.skip-link:focus { transform: translateY(var(--space-8)); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[id] { scroll-margin-top: var(--header-h); }
+
+.block { padding: var(--block) var(--inset); }
+.on-dark { background: var(--color-dark); color: var(--color-on-dark); --focus: var(--color-on-dark); }
+.on-surface { background: var(--color-surface); }
+.note { font-size: var(--text-note); color: var(--color-muted); }
+.on-dark .note { color: var(--color-on-dark-muted); }
+figcaption { font-size: var(--text-note); }
+
+/* A stone: every action on the page. Orange is only the next step. */
+.stone { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; padding: var(--space-8) var(--space-24); border: 0; border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+.stone:hover { background: var(--color-surface-lit); }
+.stone:active { transform: translateY(2px); }
+.stone--go { background: var(--color-accent); color: var(--color-accent-ink); }
+.stone--go:hover { background: var(--color-accent-hover); }
+.stone--dark { background: var(--color-dark-2); color: var(--color-on-dark); }
+.stone--dark:hover { background: var(--color-dark-lit); }
+.stone:disabled, .stone[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
+.stone small { font-size: var(--text-note); font-weight: 400; }
+
+/* The stepped edge of unfinished paving: rows of one height, stones of different length. */
+.steps-top { --step-h: var(--space-144); --above: var(--color-bg); position: relative; margin-top: var(--step-h); }
+.steps-top--left { --above: var(--color-surface); }
+.steps-top::before, .steps-top::after { content: ""; position: absolute; inset: calc(1px - var(--step-h)) 0 auto; height: var(--step-h); pointer-events: none; }
+.steps-top::before { top: calc(-1 * var(--step-h)); background: var(--above); }
+.steps-top::after { background: inherit; clip-path: polygon(82% 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 1px), 26% calc(100% - 1px), 26% 66.6%, 55% 66.6%, 55% 33.3%, 82% 33.3%); }
+.steps-top--left::after { clip-path: polygon(0 0, 18% 0, 18% 33.3%, 45% 33.3%, 45% 66.6%, 74% 66.6%, 74% calc(100% - 1px), 100% calc(100% - 1px), 100% 100%, 0 100%); }
+
+/* FutureLink: a page that is not built yet. */
+.future-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--color-muted); text-decoration: underline dashed 1px; text-underline-offset: 0.3em; cursor: default; }
+.on-dark .future-link { color: var(--color-on-dark-muted); }
+.future-link__note[aria-hidden="true"] { position: absolute; left: 0; bottom: calc(100% - 4px); transform: translateY(4px); white-space: nowrap; padding: var(--space-4) var(--space-8); font: 400 var(--text-note)/1.3 var(--font-body); letter-spacing: 0; background: var(--color-text); color: var(--color-surface); opacity: 0; pointer-events: none; transition: opacity var(--dur-press) var(--ease-out), transform var(--dur-press) var(--ease-out); z-index: 20; }
+.on-dark .future-link__note[aria-hidden="true"] { background: var(--color-surface); color: var(--color-text); }
+.future-link:hover .future-link__note, .future-link:focus-visible .future-link__note { opacity: 1; transform: none; }
+
+/* Scale drawing: tones come from the block (--t0…--t2), lightness moves within ±4 %. */
+.laying rect { fill: var(--t0); }
+.laying .t1 { fill: var(--t1, var(--t0)); }
+.laying .t2 { fill: var(--t2, var(--t0)); }
+.laying .l0 { filter: brightness(.96); }
+.laying .l1 { filter: brightness(.98); }
+.laying .l3 { filter: brightness(1.02); }
+.laying .l4 { filter: brightness(1.04); }
+
+@media (max-width: 899px) {
+  .steps-top { --step-h: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .stone:active { transform: none; }
+}

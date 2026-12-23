@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import photo from "../../assets/img/hero-novator-xl.jpg";
+import { company, phones } from "../../data/company";
+---
+<section id="hero" class="hero" data-rec="UX-R001,M-R005">
+  <div class="hero__in">
+    <h1 data-rec="UX-R015,SEO-R001"><span class="hero__word">Бруківка</span> <span class="hero__line">від виробника</span> <span class="hero__line">в&nbsp;Івано-Франківську</span></h1>
+    <p class="hero__lead">Від 550&nbsp;грн/м², ціни з&nbsp;ПДВ від 6&nbsp;жовтня 2026. <span>Порахуйте свій двір: сума, піддони, застава.</span></p>
+    <div class="hero__row" data-rec="UX-R002">
+      <a class="stone hero__call" href={phones.office.tel}><span>{phones.office.text}</span> <small>{company.hoursShort}</small></a>
+      <a class="stone stone--go hero__go" href="#calculator">Порахувати вартість</a>
+    </div>
+  </div>
+  <figure class="hero__fig" data-rec="SP-R002,SEO-R005">
+    <div class="hero__photo">
+      <Image src={photo} format="webp" widths={[800, 1200, 1600]} sizes="100vw" quality={52}
+        alt="Викладена територія готелю: темна бруківка Новатор XL, світла дуга окантовки з Римського каменя" loading="eager" decoding="async" fetchpriority="high" />
+    </div>
+    <span class="next next--1" aria-hidden="true"></span><span class="next next--2" aria-hidden="true"></span><span class="next next--3" aria-hidden="true"></span><span class="next next--4" aria-hidden="true"></span><span class="next next--5" aria-hidden="true"></span>
+    <figcaption>Територія готелю. Новатор XL, окантовка — Римський камінь</figcaption>
+  </figure>
+</section>
+
+<style>
+  .hero { position: relative; }
+  .hero__in { padding: var(--space-12) var(--gutter) 0; }
+  h1 { line-height: 1.02; }
+  .hero__word, .hero__line { display: block; }
+  .hero__word { font-size: 19vw; line-height: 1; margin: 0 0 0.08em -0.05em; }
+  .hero__line { font-size: clamp(1.5rem, 7.95vw, 3.75rem); line-height: 1.06; }
+  .hero__lead { margin-top: var(--space-12); font-size: var(--text-lead); line-height: 1.45; }
+  .hero__lead span { display: block; }
+  .hero__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--seam); margin-top: var(--space-16); }
+  .hero__row .stone { min-height: 92px; padding-inline: var(--space-4); font-size: 0.9375rem; white-space: nowrap; }
+  .hero__call span { white-space: nowrap; }
+  .hero__call small { margin-top: var(--space-4); font-size: 0.875rem; }
+
+  .hero__fig { --r: clamp(64px, 12vw, 100px); position: relative; margin-top: var(--space-24); }
+  .hero__photo { height: calc(4 * var(--r)); overflow: hidden; clip-path: polygon(84.6% 0, 100% 0, 100% 100%, 0 100%, 0 75%, 35.9% 75%, 35.9% 50%, 61.5% 50%, 61.5% 25%, 84.6% 25%); }
+  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 48% 100%; }
+  figcaption { padding: var(--space-12) var(--gutter) 0; color: var(--color-muted); }
+
+  /* The yard finishes laying itself: five stones of the background colour fade one by one and open the photo. */
+  .next { position: absolute; height: var(--r); background: var(--color-bg); opacity: 0; animation: lay-stone 220ms var(--ease-out) backwards; }
+  @keyframes lay-stone { from { opacity: 1; } to { opacity: 0; } }
+  .next--1 { left: 84.6%; top: 0; width: 15.4%; animation-delay: 230ms; }
+  .next--2 { left: 61.5%; top: var(--r); width: 18%; animation-delay: 115ms; }
+  .next--3 { left: 35.9%; top: calc(2 * var(--r)); width: 24%; }
+  .next--4, .next--5 { display: none; }
+
+  @media (max-width: 359px) {
+    .hero__row { grid-template-columns: 1fr; }
+    .hero__row .stone { min-height: 60px; }
+  }
+
+  @media (min-width: 900px) {
+    .hero { --row: 128px; height: calc(6 * var(--row)); }
+    .hero__in { position: relative; z-index: 1; display: grid; grid-template-rows: calc(3 * var(--row)) var(--row) calc(var(--row) - var(--seam)); padding: 0 var(--inset); pointer-events: none; }
+    .hero__in > * { justify-self: start; pointer-events: auto; }
+    h1 { padding-top: var(--space-12); }
+    .hero__word { font-size: min(11rem, 12.2vw); }
+    .hero__line { font-size: clamp(3rem, 4.17vw, 3.75rem); }
+    .hero__lead { align-self: center; margin: 0; max-width: 34rem; }
+    .hero__row { grid-template-columns: 300px 255px; margin: 0; }
+    .hero__row .stone { min-height: 0; padding-inline: var(--space-16); font-size: 1.25rem; }
+    .hero__row .hero__call { font-size: 1.5rem; }
+
+    .hero__fig { --r: var(--row); --e1: calc(50% + 460px); --e2: calc(50% + 332px); --e3: calc(50% + 204px); --e4: calc(50% + 140px); --e5: calc(var(--inset) + 567px); position: absolute; inset: 0; margin: 0; }
+    .hero__photo { height: 100%; clip-path: polygon(var(--e1) 0, 100% 0, 100% 100%, 0 100%, 0 640px, var(--e5) 640px, var(--e5) 512px, var(--e4) 512px, var(--e4) 384px, var(--e3) 384px, var(--e3) 256px, var(--e2) 256px, var(--e2) 128px, var(--e1) 128px); }
+    .hero__photo :global(img) { object-position: 50% 100%; }
+    figcaption { position: absolute; right: 0; bottom: 0; max-width: calc(100% - 2 * var(--gutter)); padding: var(--space-12) var(--space-24); background: var(--color-dark); color: var(--color-on-dark); }
+    .next { animation-duration: 260ms; }
+    .next--1 { left: var(--e1); top: 0; width: 170px; animation-delay: 440ms; }
+    .next--2 { left: var(--e2); top: 128px; width: 255px; animation-delay: 330ms; }
+    .next--3 { left: var(--e3); top: 256px; width: 128px; animation-delay: 220ms; }
+    .next--4 { display: block; left: var(--e4); top: 384px; width: 170px; animation-delay: 110ms; }
+    .next--5 { display: block; left: var(--e5); top: 512px; width: 255px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .next { display: none; } }
+</style>

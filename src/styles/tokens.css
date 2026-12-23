@@ -1,0 +1,76 @@
+/* Hallmark · shape: a yard laid row by row · genre: editorial · theme: custom · job: buy · idea: "двір, який мостять рядами; помаранчевий камінь — наступна дія" · vibe: "бетон, точність, масштаб, один сигнал"
+ * paper: #D9DCDB · accent: #F15D2A · display: Geologica · body: Golos Text · hero: photo of a real yard with the stepped edge of unfinished paving · nav: task links, phone, a stone that appears after the first screen · footer: one line · imagery: client photos · signature: the yard steps up to the word «Бруківка», the next stone in the row is the button
+ * axes: concrete/geometric-sharp/orange · posture: committed neutral · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, sum and H1 compete with photos; photos carry no text, the sum is the largest figure on the page */
+/* Hallmark · waive 82 · layers of the last pallet differ in state, stones differ in length and tone · the drawing is the unfinished paving of the chosen model in scale, taken from the price list */
+/* Hallmark · waive 39b · stones of one height, 56px and more · every action is a stone in the row of the yard, the approved concept sets its height */
+/* Hallmark · waive 59 · 96px only between the hero and the calculator · the edge of the next block shows under the photo on the first screen */
+/* Palette, faces and motion come only from design/concept.md. */
+@font-face { font-family: "Geologica"; src: url("../../node_modules/@fontsource-variable/geologica/files/geologica-cyrillic-shrp-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica"; src: url("../../node_modules/@fontsource-variable/geologica/files/geologica-latin-shrp-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+02BB-02BC, U+2000-206F, U+2212; }
+@font-face { font-family: "Golos Text"; src: url("../../node_modules/@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos Text"; src: url("../../node_modules/@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+02BB-02BC, U+2000-206F, U+2212; }
+
+:root {
+  --color-bg: #D9DCDB;
+  --color-surface: #F1F0EB;
+  --color-dark: #26282C;
+  --color-dark-2: #33363B;
+  --color-text: #232428;
+  --color-muted: #4E5054;
+  --color-on-dark: #F1F0EB;
+  --color-on-dark-muted: #B9BCBC;
+  --color-accent: #F15D2A;
+  --color-accent-hover: #FF7440;
+  --color-accent-ink: #232428;
+  --color-line: #74787A;
+  --color-warning: #8A2F12;
+  --color-surface-lit: #F8F7F4;
+  --color-dark-lit: #484B50;
+
+  /* Stone colours of the price list groups, approximate */
+  --stone-gray: #A3A5A4;
+  --stone-red: #94483B;
+  --stone-mustard: #C39A55;
+  --stone-black: #3B3D41;
+  --stone-brown: #6A4B40;
+  --stone-green: #62795E;
+  --stone-mix-1: #76716D;
+  --stone-mix-2: #B2AC9C;
+  --stone-mix-3: #C9A36A;
+
+  --font-display: "Geologica", "Arial Black", system-ui, sans-serif;
+  --font-body: "Golos Text", Arial, system-ui, sans-serif;
+  --text-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --text-h3: clamp(1.625rem, 1.4rem + 0.8vw, 2rem);
+  --text-sum: clamp(3.25rem, 2.4rem + 3.8vw, 5.25rem);
+  --text-lead: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem);
+  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --text-note: 0.9375rem;
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-40: 2.5rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --space-144: 9rem;
+  --seam: 6px;
+  --gutter: 1rem;
+  --block: 4.5rem;
+  --container: 1440px;
+  --inset: max(var(--gutter), calc(50% - 720px + var(--gutter)));
+
+  --radius: 0;
+  --focus: var(--color-text);
+  --header-h: 60px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-press: 120ms;
+  --dur-lay: 350ms;
+  --dur-open: 600ms;
+}
+@media (min-width: 900px) {
+  :root { --gutter: 2.5rem; --block: 9rem; --header-h: 72px; }
+}
